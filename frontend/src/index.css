@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  color: theme("colors.ink");
+  font-family: theme("fontFamily.sans");
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(900px 500px at 90% -10%, rgba(22,160,133,0.10), transparent 60%),
+    radial-gradient(700px 500px at -10% 10%, rgba(229,104,60,0.08), transparent 55%),
+    theme("colors.surface");
+  background-attachment: fixed;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white shadow-soft hover:bg-primary-dark hover:shadow-lift disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white/80 text-ink hover:border-primary hover:text-primary-dark;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+  .card {
+    @apply rounded-xl2 border border-line bg-card/90 shadow-soft backdrop-blur-sm;
+  }
+  .chip {
+    @apply rounded-full border border-line px-2.5 py-0.5 text-xs text-muted;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-line/60;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 animate-shimmer;
+    content: "";
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

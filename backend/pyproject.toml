@@ -1,0 +1,32 @@
+[project]
+name = "doctor-agent-backend"
+version = "0.1.0"
+description = "Voice + text AI agent for doctor appointments (AP & Telangana)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "redis>=5.2",
+    "python-dotenv>=1.0",
+    # IANA tz database — required on Windows for zoneinfo (Asia/Kolkata).
+    "tzdata>=2024.1",
+    # Auth, PII encryption, fuzzy entity matching, uploads, migrations.
+    "pyjwt>=2.9",
+    "cryptography>=43.0",
+    "rapidfuzz>=3.10",
+    "python-multipart>=0.0.12",
+    "alembic>=1.13",
+    "langgraph>=0.2",
+    # Agent layer. These move fast — see README note on version verification.
+    "deepagents>=0.5.3",
+    "langchain>=1.0",
+    "langchain-openai>=0.2",
+    "tavily-python>=0.5",
+]
+
+[tool.uv]
+package = false

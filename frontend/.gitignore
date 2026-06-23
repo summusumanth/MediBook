@@ -1,0 +1,11 @@
+
+# Node
+node_modules/
+frontend/dist/
+
+# Misc
+.DS_Store
+*.log
+
+/.env
+/.env.example
